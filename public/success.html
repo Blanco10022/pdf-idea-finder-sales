@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Payment complete — PDF Idea Finder</title>
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><text y='19' font-size='18'>📘</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    .success-wrap { min-height: 100vh; display: grid; place-items: center; padding: 24px; }
+    .success-card { max-width: 480px; width: 100%; background: var(--panel); border: 1px solid var(--border); border-radius: 18px; padding: 36px; box-shadow: var(--shadow); text-align: center; }
+    .success-card h1 { font-size: 26px; margin: 10px 0 8px; }
+    .keybox { font-family: ui-monospace, monospace; font-size: 20px; letter-spacing: 1px; background: var(--accent-soft); color: var(--accent); border-radius: 10px; padding: 14px; margin: 18px 0 8px; font-weight: 600; }
+    .spinner { width: 34px; height: 34px; margin: 10px auto; border: 3px solid var(--accent-soft); border-top-color: var(--accent); border-radius: 50%; animation: spin .9s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .err { color: #ad3b2c; }
+  </style>
+</head>
+<body>
+  <div class="success-wrap">
+    <div class="success-card">
+      <div id="loading">
+        <div class="spinner"></div>
+        <h1>Confirming your payment…</h1>
+        <p class="muted">One moment while we create your access key.</p>
+      </div>
+      <div id="done" hidden>
+        <div style="font-size:40px">🎉</div>
+        <h1>You're in!</h1>
+        <p class="muted">Here's your license key — we're taking you to the app to create your account.</p>
+        <div class="keybox" id="keyText"></div>
+        <p class="muted" style="font-size:13px">Save this key. It unlocks one account.</p>
+        <a class="btn btn-lg btn-block" id="continueBtn" href="#">Continue to the app →</a>
+      </div>
+      <div id="error" hidden>
+        <div style="font-size:40px">⚠️</div>
+        <h1>Something went wrong</h1>
+        <p class="err" id="errMsg"></p>
+        <p class="muted" style="font-size:13px">If you were charged, keep this page's address and contact support — your key is safe.</p>
+      </div>
+    </div>
+  </div>
+  <script>
+    (async function () {
+      const params = new URLSearchParams(location.search);
+      const sessionId = params.get('session_id');
+      const show = (id) => { for (const s of ['loading', 'done', 'error']) document.getElementById(s).hidden = s !== id; };
+      if (!sessionId) { document.getElementById('errMsg').textContent = 'Missing checkout session.'; return show('error'); }
+      // Retry a few times in case Stripe needs a moment to mark the session paid.
+      for (let attempt = 0; attempt < 6; attempt++) {
+        try {
+          const res = await fetch('/api/redeem?session_id=' + encodeURIComponent(sessionId));
+          const data = await res.json();
+          if (res.ok && data.key) {
+            document.getElementById('keyText').textContent = data.key;
+            const url = (data.toolUrl || '') + '/?key=' + encodeURIComponent(data.key);
+            document.getElementById('continueBtn').href = url;
+            show('done');
+            setTimeout(() => { if (data.toolUrl) location.href = url; }, 4000);
+            return;
+          }
+          if (res.status !== 402) throw new Error(data.error || 'Could not issue your key.');
+        } catch (e) {
+          if (attempt === 5) { document.getElementById('errMsg').textContent = e.message; return show('error'); }
+        }
+        await new Promise((r) => setTimeout(r, 2000));
+      }
+      document.getElementById('errMsg').textContent = 'Payment is still processing. Refresh this page in a moment.';
+      show('error');
+    })();
+  </script>
+</body>
+</html>

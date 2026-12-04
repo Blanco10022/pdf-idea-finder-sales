@@ -1,0 +1,11 @@
+{
+  "name": "pdf-idea-finder-sales",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Sales/landing page for PDF Idea Finder — Stripe checkout that issues a license key into the shared Turso DB. Deploys on Vercel.",
+  "type": "module",
+  "dependencies": {
+    "@libsql/client": "^0.15.0",
+    "stripe": "^17.0.0"
+  }
+}
