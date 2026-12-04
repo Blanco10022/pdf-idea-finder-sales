@@ -10,7 +10,12 @@ export default async function handler(req, res) {
     if (!sessionId) return res.status(400).json({ error: 'Missing session_id' });
     const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
     const session = await stripe.checkout.sessions.retrieve(sessionId);
-    if (session.payment_status !== 'paid') {
+    // A completed checkout grants access. "paid" = money changed hands;
+    // "no_payment_required" = a valid $0 checkout (e.g. a 100%-off coupon), which
+    // also entitles the buyer. Only "unpaid" / incomplete sessions are rejected.
+    const completed = session.status === 'complete' &&
+      (session.payment_status === 'paid' || session.payment_status === 'no_payment_required');
+    if (!completed) {
       return res.status(402).json({ error: 'Payment not completed', status: session.payment_status });
     }
     const email = session.customer_details?.email || session.customer_email || '';
