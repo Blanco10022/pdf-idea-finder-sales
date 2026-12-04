@@ -25,6 +25,10 @@ Payment is verified via the Stripe API (not a client redirect), so keys can't be
 
 4. Deploy. (Static assets in `public/`, functions in `api/`.)
 
+## Monthly billing note
+
+Billing is monthly (`BILLING=monthly`). Checkout starts a Stripe subscription and issues an access key. **To fully manage monthly access, the next tweak is subscription-lifecycle handling** — a Stripe webhook (`customer.subscription.deleted`, `invoice.payment_failed`) that marks the account inactive so access ends on cancel/non-payment. Until then, access does not auto-revoke on cancellation.
+
 ## Customise
 - `public/index.html` — copy, add your demo video embed (replace the placeholder), real reviews, and the price.
 - Price shown is display-only; the real charge comes from `STRIPE_PRICE_ID`.
