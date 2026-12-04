@@ -4,136 +4,314 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>PDF Idea Finder — Find profitable PDF guide ideas from real search data</title>
-  <meta name="description" content="Stop guessing what PDF guides to sell. PDF Idea Finder uses real search data, competition analysis, and live ad spend to find proven, profitable ideas — then writes the guide for you." />
+  <meta name="description" content="Stop guessing what PDF guides to sell. PDF Idea Finder mines real search data, scores competition, shows live ad-spend proof — then writes the guide for you. $9/month." />
   <meta property="og:title" content="PDF Idea Finder" />
-  <meta property="og:description" content="Find profitable PDF guide ideas from real search data — with competition, market-proof and AI-written guides." />
+  <meta property="og:description" content="Find profitable PDF guide ideas from real search data — competition scoring, ad-library market proof, and AI-written guides. $9/month." />
   <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0a0f1c" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><text y='19' font-size='18'>📘</text></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
+  <!-- ===================== NAV ===================== -->
   <header class="nav">
-    <div class="wrap nav-inner">
-      <a class="brand" href="#top"><span class="brand-mark">📘</span> PDF Idea Finder</a>
-      <nav class="nav-links">
+    <div class="container nav-inner">
+      <a class="brand" href="#top"><span class="brand-mark">◆</span> PDF Idea Finder</a>
+      <nav class="nav-links" id="navLinks">
         <a href="#how">How it works</a>
+        <a href="#demo">Demo</a>
         <a href="#features">Features</a>
-        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
         <a href="#pricing" class="btn btn-sm">Get access</a>
       </nav>
+      <button class="nav-toggle" id="navToggle" aria-label="Menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
     </div>
   </header>
 
+  <!-- ===================== HERO ===================== -->
   <section class="hero" id="top">
-    <div class="wrap hero-inner">
-      <p class="eyebrow">Real data, not guesswork</p>
-      <h1>Find PDF guide ideas people are <em>already paying for</em>.</h1>
-      <p class="lead">Stop guessing what to sell. PDF Idea Finder mines real search data, measures competition, and shows what's actively being advertised — then writes the guide for you. One tool, from idea to finished PDF.</p>
+    <div class="container hero-inner">
+      <span class="eyebrow"><span class="dot"></span> Real data · not guesswork</span>
+      <h1>Find PDF guide ideas people are <span class="grad-text">already paying for</span>.</h1>
+      <p class="lead">PDF Idea Finder mines real search data, scores how saturated each idea is, and shows what's actively being advertised — then writes the complete guide for you. One tool, from blank page to finished PDF.</p>
       <div class="hero-cta">
-        <a href="#pricing" class="btn btn-lg">Start finding ideas</a>
-        <span class="hero-price" id="heroPrice">monthly · cancel anytime</span>
+        <a href="#pricing" class="btn btn-grad btn-lg">Start finding ideas →</a>
+        <a href="#demo" class="btn btn-ink btn-lg">Watch the demo</a>
       </div>
-      <div class="hero-proof">
-        <span>★★★★★</span> Built on real Google, YouTube, Reddit, Trends &amp; ad-library data
-      </div>
-    </div>
-  </section>
-
-  <section class="strip">
-    <div class="wrap strip-inner">
-      <span>Real search intent</span><span>•</span>
-      <span>Competition scoring</span><span>•</span>
-      <span>Live ad-spend proof</span><span>•</span>
-      <span>AI-written guides</span>
-    </div>
-  </section>
-
-  <section class="section" id="how">
-    <div class="wrap">
-      <h2 class="section-title">From blank page to profitable guide in 3 steps</h2>
-      <div class="steps">
-        <div class="step"><span class="step-n">1</span><h3>Search a topic or niche</h3><p>Type what you're into — "budgeting", "new puppy", "meal prep". We pull the real questions people are searching across Google, YouTube, Amazon, Reddit and more.</p></div>
-        <div class="step"><span class="step-n">2</span><h3>See what's worth selling</h3><p>Every idea is scored by real demand, how saturated it is (existing books), and whether people are <strong>actively running ads</strong> on it — proof it makes money.</p></div>
-        <div class="step"><span class="step-n">3</span><h3>Generate the guide</h3><p>Pick an idea and the tool writes a complete, sellable PDF — a named framework, steps, examples, a worksheet and an FAQ — designed and ready to sell.</p></div>
+      <div class="hero-note">
+        <span class="stars">★★★★★</span>
+        <span>Built on real Google, YouTube, Reddit, Trends &amp; ad-library data</span>
       </div>
     </div>
-  </section>
 
-  <section class="section alt" id="demo">
-    <div class="wrap">
-      <h2 class="section-title">See it in action</h2>
-      <div class="video-frame" id="videoFrame">
-        <div class="video-placeholder">▶ Add your demo video here<br /><small>(replace with your Vimeo/YouTube embed)</small></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="features">
-    <div class="wrap">
-      <h2 class="section-title">Why it beats guessing (or generic AI tools)</h2>
-      <div class="features">
-        <div class="feature"><h3>🔎 Real search intent</h3><p>Ideas come from what people actually type into search — not invented numbers. Autocomplete across Google, YouTube, DuckDuckGo, Amazon &amp; eBay.</p></div>
-        <div class="feature"><h3>📊 Competition &amp; opportunity</h3><p>Each idea shows how crowded it is (existing books) and an opportunity score that rewards high-demand, low-competition topics.</p></div>
-        <div class="feature"><h3>📣 Market proof from ads</h3><p>See who's running ads on a topic — on Facebook, Instagram &amp; TikTok — and the longest-running angles. If they're paying to advertise, it sells.</p></div>
-        <div class="feature"><h3>💬 Real questions &amp; discussions</h3><p>Pulls genuine questions from Stack Exchange and Reddit so your guide answers what people are really stuck on.</p></div>
-        <div class="feature"><h3>📈 Trends built in</h3><p>Google Trends and Wikipedia signals show whether a topic is rising or fading before you commit.</p></div>
-        <div class="feature"><h3>📘 One-click PDF guides</h3><p>Turn any idea into a complete, designed PDF — framework, steps, examples, worksheet, FAQ — written from the real questions.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section alt" id="reviews">
-    <div class="wrap">
-      <h2 class="section-title">What people say</h2>
-      <div class="reviews">
-        <blockquote class="review"><p>"Replace with a real review once you have them."</p><cite>— Add name</cite></blockquote>
-        <blockquote class="review"><p>"Replace with a real review once you have them."</p><cite>— Add name</cite></blockquote>
-        <blockquote class="review"><p>"Replace with a real review once you have them."</p><cite>— Add name</cite></blockquote>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="pricing">
-    <div class="wrap">
-      <h2 class="section-title">Get access</h2>
-      <div class="price-card">
-        <div class="price-top">
-          <h3>PDF Idea Finder</h3>
-          <div class="price" id="priceLabel">$9<small style="font-size:22px;color:var(--muted);font-family:var(--font-sans)">/mo</small></div>
-          <p class="price-sub">per month · cancel anytime</p>
+    <!-- Product showcase (real screenshots of the live app) -->
+    <div class="container">
+      <div class="showcase" id="showcase" data-reveal>
+        <div class="showcase-bar">
+          <span class="dots"><i></i><i></i><i></i></span>
+          <span class="showcase-url">app.pdfideafinder — real search data</span>
         </div>
-        <ul class="price-list">
-          <li>Unlimited idea searches from real data</li>
-          <li>Competition, opportunity &amp; trend scoring</li>
-          <li>Ad-library market proof (Meta + TikTok)</li>
-          <li>One-click designed PDF guides</li>
-          <li>Save &amp; export your ideas</li>
-        </ul>
-        <button class="btn btn-lg btn-block" id="buyBtn">Get instant access →</button>
-        <p class="price-note" id="buyNote">Secure checkout by Stripe. You'll get a key to create your account.</p>
+        <div class="showcase-stage">
+          <img src="/demo/results.jpg" alt="PDF Idea Finder results — ideas scored from real search data" class="shot active" data-shot="0" />
+          <img src="/demo/scores.jpg" alt="Each idea scored by demand, competition and opportunity" class="shot" data-shot="1" />
+          <img src="/demo/search.jpg" alt="Search any topic or niche for PDF guide ideas" class="shot" data-shot="2" />
+        </div>
+        <div class="showcase-tabs">
+          <button class="showcase-tab active" data-tab="0">Ranked ideas</button>
+          <button class="showcase-tab" data-tab="1">Real-data scoring</button>
+          <button class="showcase-tab" data-tab="2">Search a topic</button>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="section alt" id="faq">
-    <div class="wrap">
-      <h2 class="section-title">Questions</h2>
+  <!-- ===================== TRUST STRIP ===================== -->
+  <section class="trust">
+    <div class="container">
+      <p class="trust-label">Every idea is backed by live, public data</p>
+      <div class="trust-row">
+        <span class="trust-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg> Google &amp; YouTube</span>
+        <span class="trust-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5m0 14 6-4 4 3 6-5"/></svg> Google Trends</span>
+        <span class="trust-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> Reddit &amp; Stack Exchange</span>
+        <span class="trust-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><rect x="7" y="10" width="3" height="7"/><rect x="14" y="6" width="3" height="11"/></svg> Meta &amp; TikTok ad libraries</span>
+        <span class="trust-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> Open Library</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== HOW IT WORKS ===================== -->
+  <section class="section" id="how">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="section-kicker">How it works</p>
+        <h2 class="section-title">From blank page to profitable guide in 3 steps</h2>
+        <p class="section-sub">No spreadsheets, no guessing, no invented numbers.</p>
+      </div>
+      <div class="steps">
+        <div class="step" data-reveal>
+          <span class="step-n">1</span>
+          <h3>Search a topic or niche</h3>
+          <p>Type what you're into — "budgeting", "new puppy", "meal prep". We pull the real questions people are typing across Google, YouTube, Amazon, Reddit and more.</p>
+        </div>
+        <div class="step" data-reveal>
+          <span class="step-n">2</span>
+          <h3>See what's worth selling</h3>
+          <p>Every idea is scored by real demand, how saturated it is (existing books), and whether people are <strong>actively running ads</strong> on it — proof it makes money.</p>
+        </div>
+        <div class="step" data-reveal>
+          <span class="step-n">3</span>
+          <h3>Generate the guide</h3>
+          <p>Pick an idea and the tool writes a complete, sellable PDF — a named framework, steps, examples, a worksheet and an FAQ — designed and ready to sell.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== DEMO / SHOWCASE DETAIL ===================== -->
+  <section class="section soft" id="demo">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="section-kicker">See it in action</p>
+        <h2 class="section-title">A real search, scored in seconds</h2>
+        <p class="section-sub">These are real results from the live app — "meal prep for beginners", built from 217 real signals across 7 sources.</p>
+      </div>
+
+      <div class="feature-split" data-reveal>
+        <div class="fs-media"><img src="/demo/results.jpg" alt="Ranked PDF guide ideas generated from real search data" /></div>
+        <div class="fs-body">
+          <h3>Ten ranked ideas, every one grounded in data</h3>
+          <p>Enter a topic and within seconds you get a shortlist of guide ideas — each with a title, angle and the real audience behind it. No blank page, no brainstorming.</p>
+          <ul class="fs-list">
+            <li>Pulled from real autocomplete, questions &amp; trends</li>
+            <li>Ranked by a clear opportunity score</li>
+            <li>Export the whole list to CSV</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="feature-split rev" style="margin-top:56px" data-reveal>
+        <div class="fs-media"><img src="/demo/scores.jpg" alt="Each idea scored by demand, competition, questions and opportunity" /></div>
+        <div class="fs-body">
+          <h3>Scoring you can actually trust</h3>
+          <p>Demand, competition (from existing-book counts), share of questions, engagement and a blended opportunity score — all computed from observed data, never invented. See the exact real queries behind every idea.</p>
+          <ul class="fs-list">
+            <li>Opportunity score rewards high demand + low competition</li>
+            <li>"Found via" shows which sources backed it</li>
+            <li>One click turns any idea into a finished PDF</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FEATURES ===================== -->
+  <section class="section" id="features">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="section-kicker">Features</p>
+        <h2 class="section-title">Why it beats guessing — or generic AI tools</h2>
+        <p class="section-sub">Generic AI invents plausible-sounding ideas. This finds ones the market already proves.</p>
+      </div>
+      <div class="features">
+        <div class="feature" data-reveal>
+          <div class="feature-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></div>
+          <h3>Real search intent</h3>
+          <p>Ideas come from what people actually type into search — autocomplete across Google, YouTube, DuckDuckGo, Amazon &amp; eBay. Not made-up numbers.</p>
+        </div>
+        <div class="feature" data-reveal>
+          <div class="feature-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><rect x="7" y="11" width="3" height="6"/><rect x="13" y="7" width="3" height="10"/></svg></div>
+          <h3>Competition &amp; opportunity</h3>
+          <p>Each idea shows how crowded it is (existing books) and an opportunity score that rewards high-demand, low-competition topics.</p>
+        </div>
+        <div class="feature" data-reveal>
+          <div class="feature-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg></div>
+          <h3>Market proof from ads</h3>
+          <p>See who's advertising a topic on Facebook, Instagram &amp; TikTok and the longest-running angles. If they pay to advertise it, it sells.</p>
+        </div>
+        <div class="feature" data-reveal>
+          <div class="feature-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+          <h3>Real questions &amp; pain points</h3>
+          <p>Pulls genuine questions from Stack Exchange and Reddit, so your guide answers exactly what people are stuck on.</p>
+        </div>
+        <div class="feature" data-reveal>
+          <div class="feature-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5m0 14 6-4 4 3 6-5"/></svg></div>
+          <h3>Trends built in</h3>
+          <p>Google Trends and Wikipedia signals show whether a topic is rising or fading — before you commit your time.</p>
+        </div>
+        <div class="feature" data-reveal>
+          <div class="feature-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h4"/></svg></div>
+          <h3>One-click PDF guides</h3>
+          <p>Turn any idea into a complete, designed PDF — framework, steps, examples, worksheet, FAQ — written from the real questions. Ready to sell.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PROOF / CREDIBILITY ===================== -->
+  <section class="section soft" id="proof">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="section-kicker">Why trust it</p>
+        <h2 class="section-title">Numbers you can verify, not testimonials you can't</h2>
+        <p class="section-sub">We'd rather show you the data than quote made-up reviews.</p>
+      </div>
+      <div class="proof-grid">
+        <div class="proof" data-reveal><div class="big">7+</div><h3>Live data sources</h3><p>Google, YouTube, Reddit, Stack Exchange, Trends, Open Library, ad libraries.</p></div>
+        <div class="proof" data-reveal><div class="big">200+</div><h3>Real signals per search</h3><p>Every idea is clustered from hundreds of genuine queries — not invented stats.</p></div>
+        <div class="proof" data-reveal><div class="big">~40s</div><h3>Idea to shortlist</h3><p>A ranked, scored list of sellable ideas in well under a minute.</p></div>
+      </div>
+
+      <!-- ===== REAL REVIEWS GO HERE once you have them =====
+           Paste genuine customer quotes into this block, then remove the surrounding
+           comment markers so it renders. Do NOT ship invented reviews.
+
+      <div class="reviews">
+        <blockquote class="review"><div class="stars">★★★★★</div><p>"Real customer quote."</p><cite><span class="avatar">A</span> Name, role</cite></blockquote>
+        <blockquote class="review"><div class="stars">★★★★★</div><p>"Real customer quote."</p><cite><span class="avatar">B</span> Name, role</cite></blockquote>
+        <blockquote class="review"><div class="stars">★★★★★</div><p>"Real customer quote."</p><cite><span class="avatar">C</span> Name, role</cite></blockquote>
+      </div>
+      ===== end reviews template ===== -->
+      <p class="review-note">Just launched — be one of the first. <a href="#pricing" style="color:var(--accent-strong);font-weight:600">Get access</a> and your feedback could be featured here.</p>
+    </div>
+  </section>
+
+  <!-- ===================== PRICING ===================== -->
+  <section class="section" id="pricing">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="section-kicker">Pricing</p>
+        <h2 class="section-title">One simple plan</h2>
+        <p class="section-sub">Everything included. Cancel anytime, in a click.</p>
+      </div>
+      <div class="pricing-wrap">
+        <div class="price-card" data-reveal>
+          <div class="price-inner">
+            <span class="price-badge">Full access</span>
+            <div class="price-row">
+              <span class="price-num" id="priceNum">$9</span>
+              <span class="price-per">/ month</span>
+            </div>
+            <p class="price-sub">Billed monthly · cancel anytime · instant access</p>
+            <ul class="price-list">
+              <li>Unlimited idea searches from real data</li>
+              <li>Demand, competition, opportunity &amp; trend scoring</li>
+              <li>Ad-library market proof (Meta + TikTok)</li>
+              <li>One-click designed PDF guides</li>
+              <li>Save &amp; export your ideas to CSV</li>
+              <li>New data sources as we add them</li>
+            </ul>
+            <button class="btn btn-grad btn-lg btn-block" id="buyBtn">Get instant access →</button>
+            <p class="price-note" id="buyNote">Secure checkout by Stripe. You'll get a key to create your account.</p>
+            <div class="price-trust">
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Secure Stripe checkout</span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> Cancel anytime</span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg> Instant access</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FAQ ===================== -->
+  <section class="section soft" id="faq">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="section-kicker">FAQ</p>
+        <h2 class="section-title">Questions, answered</h2>
+      </div>
       <div class="faq">
-        <details><summary>How do I get into the app after paying?</summary><p>Right after checkout you'll receive a license key and be taken straight to the app's registration page with it filled in. Create your email + password and you're in.</p></details>
-        <details><summary>Where does the data come from?</summary><p>Real public sources: search autocomplete (Google, YouTube, Amazon, eBay), Stack Exchange, Reddit, Google Trends, Wikipedia, and public ad libraries. No invented numbers.</p></details>
-        <details><summary>Can it write the actual PDF?</summary><p>Yes — pick any idea and it generates a complete, designed PDF guide (framework, steps, examples, worksheet, FAQ) you can sell.</p></details>
-        <details><summary>Is it a subscription?</summary><p id="faqPricing">Yes — a simple monthly plan. Cancel anytime from your account; your access stays until the period ends.</p></details>
+        <details><summary>How do I get into the app after paying?</summary><p>Right after checkout you'll receive a license key and be taken straight to the app's registration page with it filled in. Create your email + password and you're in — takes about 20 seconds.</p></details>
+        <details><summary>Where does the data come from?</summary><p>Real public sources: search autocomplete (Google, YouTube, Amazon, eBay), Stack Exchange, Reddit, Google Trends, Wikipedia, and public ad libraries. Scores are computed from that observed data — never invented.</p></details>
+        <details><summary>Can it really write the PDF for me?</summary><p>Yes. Pick any idea and it generates a complete, designed PDF guide — cover, framework, steps, examples, a worksheet and an FAQ — written from the real questions people are asking. You can sell it as-is or tweak it.</p></details>
+        <details><summary>Is it a subscription?</summary><p id="faqPricing">Yes — a simple $9/month plan. Cancel anytime from Stripe's billing portal; your access stays active until the end of the period you've paid for.</p></details>
+        <details><summary>What happens if I cancel?</summary><p>You keep full access until your current billing period ends, then the account simply pauses. Resubscribe anytime and your saved ideas are still there.</p></details>
+        <details><summary>Do I need any technical skills?</summary><p>None. If you can type a topic and click a button, you can use it. No API keys, no setup.</p></details>
       </div>
     </div>
   </section>
 
+  <!-- ===================== CTA BAND ===================== -->
+  <section class="cta-band">
+    <div class="container cta-band-inner">
+      <h2>Stop guessing what to sell.</h2>
+      <p>Find ideas the market already pays for — and let the tool write the guide. Get started in under a minute.</p>
+      <a href="#pricing" class="btn btn-grad btn-lg">Get instant access →</a>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
   <footer class="footer">
-    <div class="wrap footer-inner">
-      <span>📘 PDF Idea Finder</span>
-      <span class="muted">© <span id="year"></span> · <a href="#pricing">Get access</a></span>
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand" href="#top"><span class="brand-mark">◆</span> PDF Idea Finder</a>
+          <p>Find profitable PDF guide ideas from real search data — then generate the guide. Built for creators and solopreneurs.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Product</h4>
+          <a href="#how">How it works</a>
+          <a href="#demo">Demo</a>
+          <a href="#features">Features</a>
+          <a href="#pricing">Pricing</a>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <a href="/terms.html">Terms of Service</a>
+          <a href="/privacy.html">Privacy Policy</a>
+          <a href="/refund.html">Refund Policy</a>
+          <a href="mailto:support@pdfideafinder.app">Contact support</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year"></span> PDF Idea Finder. All rights reserved.</span>
+        <span>Payments secured by Stripe.</span>
+      </div>
     </div>
   </footer>
 
