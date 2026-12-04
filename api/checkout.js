@@ -32,6 +32,10 @@ export default async function handler(req, res) {
       success_url: `${origin}/success.html?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${origin}/?canceled=1`,
       allow_promotion_codes: true,
+      // Only ask for a card when a payment is actually due now or in future. With a
+      // 100%-off-forever coupon the checkout completes card-free (for comps / live
+      // tests); normal paid signups still collect a card as usual.
+      ...(monthly ? { payment_method_collection: 'if_required' } : {}),
     });
     return res.status(200).json({ url: session.url });
   } catch (e) {
